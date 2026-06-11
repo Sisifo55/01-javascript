@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contador de Horas de Estudio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <h1>Contador de Horas de Estudio</h1>
+
+        <section class="panel">
+            <h2>Añadir tiempo de estudio</h2>
+
+            <div class="botones">
+                <button onclick="añadirTiempo(30)">+ 30 minutos</button>
+                <button onclick="añadirTiempo(60)">+ 1 hora</button>
+                <button onclick="añadirTiempo(120)">+ 2 horas</button>
+            </div>
+
+            <div class="personalizado">
+                <input type="number" id="minutosPersonalizados" placeholder="Minutos personalizados">
+                <button onclick="añadirTiempoPersonalizado()">Añadir</button>
+            </div>
+        </section>
+
+        <section class="panel total-panel">
+            <p>Total estudiado:</p>
+            <span id="totalGeneral">0 h 0 min</span>
+        </section>
+
+        <section class="panel">
+            <h2>Registro diario</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Día</th>
+                        <th>Tiempo</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaEstudio"></tbody>
+            </table>
+        </section>
+
+        <button class="boton-borrar" onclick="borrarTodo()">Borrar todo</button>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
