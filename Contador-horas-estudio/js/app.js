@@ -1,4 +1,8 @@
-let registros = JSON.parse(localStorage.getItem("registrosEstudio")) || {};
+let registros = JSON.parse(localStorage.getItem("registrosEstudio")) || {
+    ciberseguridad: {},
+    javascript: {},
+    python: {}
+};
 
 function obtenerFechaActual() {
     const hoy = new Date();
@@ -26,21 +30,25 @@ function obtenerDiaSemana(fechaTexto) {
     return dias[fecha.getDay()];
 }
 
-function añadirTiempo(minutos) {
+function añadirTiempo(curso, minutos) {
     const fecha = obtenerFechaActual();
 
-    if (!registros[fecha]) {
-        registros[fecha] = 0;
+    if (!registros[curso]) {
+        registros[curso] = {};
     }
 
-    registros[fecha] += minutos;
+    if (!registros[curso][fecha]) {
+        registros[curso][fecha] = 0;
+    }
+
+    registros[curso][fecha] += minutos;
 
     guardarDatos();
     mostrarDatos();
 }
 
-function añadirTiempoPersonalizado() {
-    const input = document.getElementById("minutosPersonalizados");
+function añadirTiempoPersonalizado(curso) {
+    const input = document.getElementById(`input-${curso}`);
     const minutos = Number(input.value);
 
     if (isNaN(minutos) || minutos <= 0) {
@@ -48,7 +56,7 @@ function añadirTiempoPersonalizado() {
         return;
     }
 
-    añadirTiempo(minutos);
+    añadirTiempo(curso, minutos);
 
     input.value = "";
 }
@@ -75,39 +83,58 @@ function guardarDatos() {
 }
 
 function mostrarDatos() {
-    const tabla = document.getElementById("tablaEstudio");
-    const totalGeneral = document.getElementById("totalGeneral");
+    const cursos = ["ciberseguridad", "javascript", "python"];
 
-    tabla.innerHTML = "";
+    for (const curso of cursos) {
+        const tabla = document.getElementById(`tabla-${curso}`);
+        const totalCurso = document.getElementById(`total-${curso}`);
 
-    let total = 0;
+        tabla.innerHTML = "";
 
-    const fechasOrdenadas = Object.keys(registros).sort();
+        let total = 0;
 
-    for (const fecha of fechasOrdenadas) {
-        const minutos = registros[fecha];
+        const fechasOrdenadas = Object.keys(registros[curso] || {}).sort();
 
-        total += minutos;
+        for (const fecha of fechasOrdenadas) {
+            const minutos = registros[curso][fecha];
 
-        const fila = document.createElement("tr");
+            total += minutos;
 
-        fila.innerHTML = `
-            <td>${formatearFecha(fecha)}</td>
-            <td>${obtenerDiaSemana(fecha)}</td>
-            <td>${convertirMinutos(minutos)}</td>
-        `;
+            const fila = document.createElement("tr");
 
-        tabla.appendChild(fila);
+            fila.innerHTML = `
+                <td>${formatearFecha(fecha)}</td>
+                <td>${obtenerDiaSemana(fecha)}</td>
+                <td>${convertirMinutos(minutos)}</td>
+            `;
+
+            tabla.appendChild(fila);
+        }
+
+        totalCurso.textContent = convertirMinutos(total);
     }
+}
 
-    totalGeneral.textContent = convertirMinutos(total);
+function borrarCurso(curso) {
+    const confirmar = confirm(`¿Seguro que quieres borrar los registros de ${curso}?`);
+
+    if (confirmar) {
+        registros[curso] = {};
+        guardarDatos();
+        mostrarDatos();
+    }
 }
 
 function borrarTodo() {
     const confirmar = confirm("¿Seguro que quieres borrar todos los registros?");
 
     if (confirmar) {
-        registros = {};
+        registros = {
+            ciberseguridad: {},
+            javascript: {},
+            python: {}
+        };
+
         localStorage.removeItem("registrosEstudio");
         mostrarDatos();
     }

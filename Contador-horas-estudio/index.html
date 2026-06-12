@@ -14,28 +14,21 @@
 
         <h1>Contador de Horas de Estudio</h1>
 
-        <section class="panel">
-            <h2>Añadir tiempo de estudio</h2>
-
+        <section class="curso" data-curso="ciberseguridad">
+            <h2>Curso de Ciberseguridad</h2>
             <div class="botones">
-                <button onclick="añadirTiempo(30)">+ 30 minutos</button>
-                <button onclick="añadirTiempo(60)">+ 1 hora</button>
-                <button onclick="añadirTiempo(120)">+ 2 horas</button>
+                <button onclick="añadirTiempo('ciberseguridad', 30)">+ 30 minutos</button>
+                <button onclick="añadirTiempo('ciberseguridad', 60)">+ 1 hora</button>
+                <button onclick="añadirTiempo('ciberseguridad', 120)">+ 2 horas</button>
             </div>
 
             <div class="personalizado">
-                <input type="number" id="minutosPersonalizados" placeholder="Minutos personalizados">
-                <button onclick="añadirTiempoPersonalizado()">Añadir</button>
+                <input type="number" id="input-ciberseguridad" placeholder="Minutos personalizados">
+                <button onclick="añadirTiempoPersonalizado('ciberseguridad')">Añadir</button>
             </div>
-        </section>
 
-        <section class="panel total-panel">
             <p>Total estudiado:</p>
-            <span id="totalGeneral">0 h 0 min</span>
-        </section>
-
-        <section class="panel">
-            <h2>Registro diario</h2>
+            <span id="total-ciberseguridad">0 h 0 min</span>
 
             <table>
                 <thead>
@@ -45,16 +38,75 @@
                         <th>Tiempo</th>
                     </tr>
                 </thead>
-
-                <tbody id="tablaEstudio"></tbody>
+                <tbody id="tabla-ciberseguridad"></tbody>
             </table>
+
+            <button class="boton-borrar" onclick="borrarCurso('ciberseguridad')">Borrar Ciberseguridad</button>
+        </section>
+
+        <section class="curso" data-curso="javascript">
+            <h2>Curso de JavaScript</h2>
+            <div class="botones">
+                <button onclick="añadirTiempo('javascript', 30)">+ 30 minutos</button>
+                <button onclick="añadirTiempo('javascript', 60)">+ 1 hora</button>
+                <button onclick="añadirTiempo('javascript', 120)">+ 2 horas</button>
+            </div>
+
+            <div class="personalizado">
+                <input type="number" id="input-javascript" placeholder="Minutos personalizados">
+                <button onclick="añadirTiempoPersonalizado('javascript')">Añadir</button>
+            </div>
+
+            <p>Total estudiado:</p>
+            <span id="total-javascript">0 h 0 min</span>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Día</th>
+                        <th>Tiempo</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-javascript"></tbody>
+            </table>
+
+            <button class="boton-borrar" onclick="borrarCurso('javascript')">Borrar JavaScript</button>
+        </section>
+
+        <section class="curso" data-curso="python">
+            <h2>Curso de Python</h2>
+            <div class="botones">
+                <button onclick="añadirTiempo('python', 30)">+ 30 minutos</button>
+                <button onclick="añadirTiempo('python', 60)">+ 1 hora</button>
+                <button onclick="añadirTiempo('python', 120)">+ 2 horas</button>
+            </div>
+
+            <div class="personalizado">
+                <input type="number" id="input-python" placeholder="Minutos personalizados">
+                <button onclick="añadirTiempoPersonalizado('python')">Añadir</button>
+            </div>
+
+            <p>Total estudiado:</p>
+            <span id="total-python">0 h 0 min</span>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Día</th>
+                        <th>Tiempo</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-python"></tbody>
+            </table>
+
+            <button class="boton-borrar" onclick="borrarCurso('python')">Borrar Python</button>
         </section>
 
         <button class="boton-borrar" onclick="borrarTodo()">Borrar todo</button>
 
     </main>
-
-    <script src="js/app.js"></script>
 
 </body>
 </html>
